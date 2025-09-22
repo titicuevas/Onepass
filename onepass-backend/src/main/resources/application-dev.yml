@@ -1,0 +1,60 @@
+spring:
+  application:
+    name: onepass-backend
+  
+  datasource:
+    # Para usar Supabase (recomendado)
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/onepass?sslmode=require}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASS:password}
+    
+    # Para usar Docker local (alternativa)
+    # url: jdbc:postgresql://localhost:5433/onepass
+    # username: postgres
+    # password: password
+    
+    driver-class-name: org.postgresql.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+  
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    validate-on-migrate: true
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+logging:
+  level:
+    com.onepass: DEBUG
+    org.springframework.security: DEBUG
+    org.springframework.web: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# Configuración personalizada
+app:
+  jwt:
+    secret: ${JWT_SECRET:miSecretKeyMuyLargoParaDesarrollo123456789012345678901234567890}
+    expiration: 86400000 # 24 horas en milisegundos
+  qr:
+    base-url: ${QR_BASE_URL:http://localhost:4200}
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:4200,http://127.0.0.1:4200}
+    allowed-methods: GET,POST,PUT,DELETE,OPTIONS
+    allowed-headers: "*"
+
+# Configuración de desarrollo
+spring.profiles:
+  active: dev
